@@ -931,6 +931,69 @@ body:has(#show-art:not(:checked)) :is(#mini-cover,.mix-cover){background-image:r
  #history-view .filters{align-items:start;flex-direction:column}
  #history-view .filters button.primary{margin-left:0}
 }
+
+.mix-shelves{display:flex;align-items:center;gap:5px;margin:0 0 12px;flex-wrap:wrap}
+:is(#setup,#lobby) .mix-bank .mix-shelves button{padding:7px 10px;border:1px solid transparent;border-radius:8px;font-weight:600;color:#b8c7e2}
+:is(#setup,#lobby) .mix-bank .mix-shelves button:hover{background:#ffffff10}
+:is(#setup,#lobby) .mix-bank .mix-shelves button[aria-pressed=true]{background:#8c69ff29;color:#e3d9ff;border-color:#af95ff7a}
+.mix-credit{margin-left:auto;font-size:.8rem;color:#a6afcc}
+:is(#setup,#lobby) .mix-credit a,.video-caption a{color:#92eaff;font-size:.8rem;text-underline-offset:3px}
+.mix-bank .mix-row .mix-rank{display:grid;place-items:center;width:33px;height:33px;font:700 1rem/1 var(--head);letter-spacing:-.05em;padding-top:3px;color:#b2a7e4;background:linear-gradient(135deg,#39275a,#24203a);box-shadow:none}
+.mix-bank .is-picked .mix-rank{background:#96fbff;color:#0c1940;box-shadow:0 0 13px #34e5fb34}
+.mix-row .mix-edition{font-size:.75rem;color:#9fd4f4}
+.mix-row .mix-copy{gap:1px}
+.mix-bank .mix-list{align-items:stretch;scroll-padding:3px}
+.mix-bank .mix-pick{align-self:stretch}
+#setup #settings .mix-list,.mix-bank .mix-list{max-height:292px}
+#queue #home-list:has(+ #library-stream #stream-panel:not([hidden])) .mix-list{max-height:22vh}
+#setup #queue:has(#stream-panel:not([hidden])) .mix-list{max-height:clamp(102px,24svh,275px)}
+#stream-panel{width:min(100%,356px);margin:13px auto;background:#070b18;box-shadow:0 10px 25px #02051d66;border:1px solid #a5b9ff55;border-radius:10px;overflow:visible;color:#dbe4fc}
+#stream-stage iframe{border:0;width:100%;height:200px;display:block;min-width:200px;min-height:200px}
+.video-caption{display:flex;gap:9px;align-items:center;height:34px;padding:0 10px;font-size:.85rem}
+.video-caption span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;font-weight:650}
+#stream-panel #stream-close{font-size:1.4rem;line-height:1;border:0;color:white;background:none;padding:0 3px;height:30px}
+#stream-panel #stream-close:hover{color:var(--sea)}
+#menu-stream #stream-panel,#game-stream #stream-panel{position:fixed;right:20px;bottom:60px;z-index:3;margin:0;width:min(calc(100vw - 28px),358px)}
+#game-stream #stream-panel{right:2vw;bottom:clamp(85px,12vh,128px);width:clamp(262px,23vw,358px)}
+body.video-round #round #mute-round{bottom:32px}
+body.video-round #round #end{bottom:32px}
+@media(max-width:1020px),(max-height:660px){
+ #game-stream #stream-panel{width:clamp(220px,30vw,315px);bottom:84px}
+ body.video-round #round .strip{top:44%}
+ body.video-round #round.tug .strip{top:46%}
+ body.video-round #round #end,body.video-round #round #mute-round{bottom:12px;font-size:.8rem}
+ body.video-round #pulse-controls{bottom:40px}
+}
+@media(max-width:850px){
+ #menu-stream #stream-panel{bottom:99px;right:12px;width:288px}
+ body.video-round #round{min-height:max(660px,100dvh)}
+ body.video-round #round.tug{min-height:max(730px,100dvh)}
+ #game-stream #stream-panel{position:absolute;bottom:108px;width:min(calc(100% - 28px),356px);right:50%;transform:translateX(50%)}
+ body.video-round main{position:relative}
+ body.video-round #pulse-controls{position:absolute;bottom:42px;font-size:.78rem;gap:5px 10px;padding:5px 8px;min-height:45px}
+ body.video-round #round .strip{top:calc((100% - 283px)/2)}
+ body.video-round #round.tug .strip{top:calc((100% - 210px)/2)}
+ body.video-round #round.tug #tug-game{top:56px}
+ body.video-round #round #mute-round{right:calc(4vw + 130px)}
+ body.video-round #round.power-round .strip{gap:.35em}
+}
+@media(max-width:680px){
+ #menu-stream #stream-panel{position:absolute;top:69px;bottom:auto;right:50%;transform:translateX(50%);width:min(86%,334px)}
+ #home-pane:has(#menu-stream #stream-panel:not([hidden])){padding-top:322px}
+ .mix-credit{flex-basis:100%;margin:2px 0 0 3px}
+ #setup #settings .mix-list,.mix-bank .mix-list{max-height:242px}
+ .mix-shelves{margin-bottom:8px}
+ #setup .mix-bank .mix-shelves button{font-size:.86rem}
+}
+@media(max-height:580px) and (orientation:landscape){
+ #menu-stream #stream-panel{position:absolute;top:64px;right:12px;transform:none;width:222px}
+}
+@media(max-width:450px){
+ body.video-round #round #mute-round{right:32vw}
+ body.video-round #round .strip{font-size:clamp(20px,5.6vw,24px)}
+ body.video-round #round.power-round .strip{font-size:clamp(19px,5.4vw,23px)}
+ #setup .mix-bank .mix-copy small{font-size:.82rem}
+}
 </style>
 </head>
 <body>
@@ -988,6 +1051,7 @@ body:has(#show-art:not(:checked)) :is(#mini-cover,.mix-cover){background-image:r
       </button>
     </div>
   </div>
+  <div id="menu-stream"></div>
   <div class="mini" id="mini">
     <button type="button" id="queue-open" aria-label="Choose music" title="Choose music">
       <span id="mini-cover"></span>
@@ -1013,6 +1077,7 @@ body:has(#show-art:not(:checked)) :is(#mini-cover,.mix-cover){background-image:r
 <dialog id="queue" aria-labelledby="queue-title" class="popup">
   <form method="dialog"><h2 id="queue-title">Music library</h2><button aria-label="Close">×</button></form>
   <div id="home-list"></div>
+  <div id="library-stream"></div>
   <a href="credits.txt" target="_blank" rel="noopener">Music credits</a>
 </dialog>
 
@@ -1164,7 +1229,7 @@ body:has(#show-art:not(:checked)) :is(#mini-cover,.mix-cover){background-image:r
         <button id="next-scene" type="button">Next scene</button>
       </div>
       <div class="visual-head"><div class="v-music"><button id="visual-song" type="button">Play a song</button><button type="button" class="link" id="show-music">Music settings</button></div><button id="visual-done" class="primary" type="button">Done</button></div>
-      <div id="visual-music"></div>
+      <div id="visual-music"></div><div id="visual-stream"></div>
     </section>
 
     <div id="solo-pane" hidden>
@@ -1191,7 +1256,7 @@ body:has(#show-art:not(:checked)) :is(#mini-cover,.mix-cover){background-image:r
         <button type="button" class="link" id="recover-history" hidden>Restore backup</button>
       </div>
 
-      <div id="solo-playlist"></div>
+      <div id="solo-playlist"></div><div id="solo-stream"></div>
       <div id="solo-music"><details id="music" hidden>
         <summary>Visualizer</summary>
         <div id="pulse-preview" aria-hidden="true"><svg id="pulse-art" viewBox="0 0 1200 640" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -1324,6 +1389,7 @@ body:has(#show-art:not(:checked)) :is(#mini-cover,.mix-cover){background-image:r
     </table></div>
         <section id="room-song-controls" hidden aria-label="Room music">
       <div id="room-playlist" hidden></div>
+      <div id="lobby-stream"></div>
       <div id="room-song-name" hidden></div>
       <div id="room-listener" hidden>
         <label><input type="checkbox" id="room-listen" checked>Play room music</label>
@@ -1519,6 +1585,16 @@ body:has(#show-art:not(:checked)) :is(#mini-cover,.mix-cover){background-image:r
       </details>
     </div>
   </section>
+  <div id="game-stream"></div>
+<aside id="stream-panel" hidden aria-label="YouTube music player">
+  <div class="video-caption">
+    <span id="stream-info" role="status"></span>
+    <a id="stream-source" target="_blank" rel="noopener">YouTube</a>
+    <button type="button" id="stream-close" aria-label="Close video">×</button>
+  </div>
+  <div id="stream-stage"></div>
+</aside>
+
   <aside id="pulse-controls" aria-label="Music pulse controls" hidden>
     <span id="pulse-message" role="status"></span>
     <button type="button" id="room-mute" hidden>Mute music</button>
@@ -3811,14 +3887,18 @@ const Pulse=(()=>{
   const controls=$('pulse-controls'),depth=$('pulse-depth'),message=$('pulse-message');
   const pause=$('map-pause'),stage=$('pulse-stage'),silent=$('edge-default');
   const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
-  let roomSong=false,frame=null,origin=0,prior=-Infinity,glow;
+  let roomSong=false,video=null,elapsed=null,frame=null,origin=0,prior=-Infinity,glow;
   function text(node,value){if(node.textContent!==value)node.textContent=value;}
   function animate(t){
     frame=requestAnimationFrame(animate);
     if(t-prior<(motion?.matches?65:15))return;
     prior=t;
     let signal;
-    if(roomSong){
+    if(video){
+      signal=Stream.signal();
+      text(message,Stream.error()||video.title);
+      text($('room-mute'),RoomPlayer.volume()>0?'Mute music':'Unmute music');
+    }else if(roomSong){
       const ready=RoomPlayer.ready(),blocked=RoomPlayer.blocked();
       text(message,ready?'Room music':'Waiting for room music');
       text($('room-mute'),blocked?'Enable music':RoomPlayer.volume()>0?'Mute music':'Unmute music');
@@ -3839,7 +3919,7 @@ const Pulse=(()=>{
   function stop(){
     if(frame!==null)cancelAnimationFrame(frame);
     frame=null;
-    roomSong=false;
+    roomSong=false;video=elapsed=null;
     Playlist.stop();
     controls.hidden=stage.hidden=true;
     document.body.classList.remove('pulse-enabled');
@@ -3854,6 +3934,7 @@ const Pulse=(()=>{
     $('round').classList.add('music-on');
     const solo=!run?.race&&Playlist.selected();
     if(solo)Playlist.begin();else Playlist.stop();
+    if(video)Stream.startRoom(video,elapsed,RoomPlayer.volume()*100);
     const enabled=Boolean(roomSong||solo||silent.checked);
     pause.hidden=!solo;
     $('room-mute').hidden=!roomSong;
@@ -3871,13 +3952,168 @@ const Pulse=(()=>{
   depth.oninput=()=>{$('pulse-percent').textContent=depth.value+'%';};
   depth.onpointerup=()=>{if(view==='round')answer.focus({preventScroll:true});};
   $('pulse-stop').onclick=()=>{stop();if(view==='round')answer.focus({preventScroll:true});};
-  return {screen,stop,room(){roomSong=true;}};
+  function room(track=null,getOffset=null){
+    roomSong=true;video=track;elapsed=getOffset;
+    if(view==='round'&&track){
+      $('room-mute').hidden=false;$('pulse-stop').hidden=true;
+      Stream.startRoom(track,getOffset,RoomPlayer.volume()*100);
+    }
+  }
+  return {screen,stop,room};
 })();
 
-// Every track is served from the game itself. Room messages can only select
-// one of these IDs, never an arbitrary file or URL supplied by another player.
+// December 2026 snapshot of osu!standard beatmap sets by plays.
+// Public artist and label releases are used in place of game-specific edits.
+const Chart=[
+  ['no-title','No title','Reol','LfephiFN76E',200],
+  ['make-a-move','Make a Move','Icon For Hire','e_S9VvJM1PI',170,'Original speed'],
+  ['harumachi-clover','Harumachi Clover','Will Stetson','2OfJYisHbkI',170,'Swing arrangement'],
+  ['hitorigoto','Hitorigoto','ClariS','DVt13wPJqmw',165,'Full version'],
+  ['quaver','quaver','ajmod73','lRuiZToA2rw',182,'Piano cover of dj TAKA'],
+  ['black-rover','Black Rover','Vickeblanka','yIlBb1Jvjbk',204,'Full version'],
+  ['silhouette','Silhouette','KANA-BOON','dlFA0Zq1k2A',183],
+  ['my-love','My Love','Kuba Oms','V3OPDTwH9os',128],
+  ['padoru','PADORU / PADORU','Turbo','u3kRzdSnsTA',190],
+  ['kira-kira-days','Kira Kira Days','HO-KAGO TEA TIME','hxUl27YH1wE',200]
+].map(([id,title,artist,video,bpm,edition],i)=>({id,title,artist,video,bpm,edition,rank:i+1,
+  art:'neon-'+(i%4+1)+'.webp',side:i%2?'90%':'10%'}));
+
+// One visible official player at a time. The player owns the entire media stream.
+// No audio/video bytes are downloaded by game code or sent between players.
+const Stream=(()=>{
+  const pane=$('stream-panel'),stage=$('stream-stage'),caption=$('stream-info');
+  let api,yt=null,item=null,generation=0,volume=40,problem='',status='off',notify=()=>{},alarm;
+  const playing=()=>!!item&&['loading','playing'].includes(status);
+  const error=()=>problem;
+  function loadAPI(){
+    if(window.YT?.Player)return Promise.resolve(window.YT);
+    if(!api)api=new Promise((resolve,reject)=>{
+      const loader=document.createElement('script');
+      window.onYouTubeIframeAPIReady=()=>resolve(window.YT);
+      loader.referrerPolicy='strict-origin-when-cross-origin';
+      loader.src='https://www.youtube.com/iframe_api';
+      loader.onerror=()=>{loader.remove();api=null;reject(new Error('Player unavailable'));};
+      document.head.append(loader);
+    });
+    return api;
+  }
+  function setLevel(n){
+    volume=Math.max(0,Math.min(100,Math.round(n)));
+    yt?.setVolume?.(volume);
+    if(volume===0)yt?.mute?.();
+    else if(yt?.isMuted?.())yt.unMute?.();
+  }
+  function stop(){
+    ++generation;
+    clearTimeout(alarm);
+    const old=yt;yt=null;item=null;
+    status='off';problem='';
+    pane.hidden=true;
+    document.body.classList.remove('video-round');
+    try{old?.destroy?.();}catch{}
+    stage.replaceChildren();
+    notify();
+  }
+  function play(track,level,offset=null){
+    stop();
+    if(!track?.video)return;
+    const seq=generation;
+    const inGame=view==='round';
+    const holder=inGame?$('game-stream'):$('queue').open?$('library-stream'):
+      view==='lobby'?$('lobby-stream'):!$('home-pane').hidden?$('menu-stream'):
+      !$('visuals-pane').hidden?$('visual-stream'):$('solo-stream');
+    holder.append(pane);
+    pane.hidden=false;
+    item=track;volume=level;status='loading';
+    const label=()=>{caption.textContent=problem||track.title;notify();};
+    const blocked=()=>{
+      if(generation!==seq||status==='playing')return;
+      status='paused';problem='Press play in YouTube';label();
+    };
+    function fail(){
+      if(generation!==seq)return;
+      clearTimeout(alarm);
+      status='failed';problem='Stream unavailable';label();
+    }
+    $('stream-source').href='https://www.youtube.com/watch?v='+track.video;
+    $('stream-source').setAttribute('aria-label','Open '+track.title+' on YouTube');
+    $('stream-close').hidden=!!offset;
+    document.body.classList.toggle('video-round',inGame);
+    label();
+    if(!inGame)holder.scrollIntoView?.({block:'nearest'});
+    const frame=document.createElement('iframe');
+    frame.title=track.title+' by '+track.artist+' on YouTube';
+    frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.allowFullscreen=true;
+    frame.width='356';frame.height='200';
+    const params=new URLSearchParams({enablejsapi:'1',playsinline:'1',controls:'1',rel:'0',
+      origin:location.origin,loop:'1',playlist:track.video});
+    frame.src='https://www.youtube-nocookie.com/embed/'+track.video+'?'+params.toString();
+    stage.replaceChildren(frame);
+    alarm=setTimeout(()=>{if(generation===seq&&status==='loading')blocked();},9500);
+    let first=true;
+    function seekClock(){
+      const duration=yt?.getDuration?.()||0;
+      if(!offset||!duration)return;
+      const pos=offset()%duration;
+      if(Math.abs((yt.getCurrentTime()||0)-pos)>.75)yt.seekTo(pos,true);
+    }
+    loadAPI().then(YT=>{
+      if(generation!==seq)return;
+      yt=new YT.Player(frame,{events:{
+        onReady:e=>{
+          if(generation!==seq)return;
+          yt=e.target;setLevel(volume);
+          if(document.hidden){blocked();return;}
+          seekClock();
+          yt.playVideo();
+        },
+        onAutoplayBlocked:blocked,
+        onStateChange:e=>{
+          if(generation!==seq)return;
+          if(e.data===1){
+            clearTimeout(alarm);
+            if(document.hidden){yt?.pauseVideo?.();return;}
+            problem='';status='playing';
+            if(first){
+              first=false;seekClock();
+              if(inGame&&view==='round'&&document.activeElement===frame)answer.focus({preventScroll:true});
+            }
+            label();
+          }else if(e.data===2||e.data===0){
+            clearTimeout(alarm);status='paused';problem='';label();
+          }
+        },
+        onError:fail
+      }});
+    }).catch(fail);
+  }
+  function toggle(){
+    if(!item)return;
+    if(status==='playing')yt?.pauseVideo?.();
+    else if(status==='loading')stop();
+    else if(status==='failed'||!yt?.playVideo)play(item,volume);
+    else yt.playVideo();
+  }
+  // Video audio stays in the embed. A tempo clock drives the visual effects.
+  function signal(){
+    if(status!=='playing'||!item||!yt)return null;
+    const seconds=yt.getCurrentTime?.()||0;
+    return PulseSignal.tapped(0,60000/item.bpm,seconds*1000);
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&playing())yt?.pauseVideo?.();
+  });
+  $('stream-close').onclick=()=>{
+    stop();if(view==='round')answer.focus({preventScroll:true});
+  };
+  return {play,startRoom:(track,offset,n)=>play(track,n,offset),stop,setLevel,toggle,
+    playing,error,signal,current:()=>item,observe:fn=>{notify=fn;}};
+})();
+
 const Playlist=(()=>{
-  const tracks=[
+  const localTracks=[
     ['cool-highway','Cool Highway','MintoDog',81,1],
     ['signal','Signal','cinameng',64,2],
     ['synthwave','Synthwave Type','G_P',113,4],
@@ -3887,21 +4123,32 @@ const Playlist=(()=>{
     ['pushing-yourself','Pushing Yourself','Centurion_of_war',74,4]
   ].map(([id,title,artist,duration,scene])=>({id,title,artist,genre:artist,duration,art:'neon-'+scene+'.webp',
     side:scene%2?'10%':'90%',src:''+id+'.mp3'}));
-  const key='pulse-math:soundtrack:1',player=$('track-player'),listeners=new Set();
+  const tracks=[...Chart,...localTracks];
+  const key='pulse-math:soundtrack:2',player=$('track-player'),listeners=new Set();
   const byId=id=>tracks.find(t=>t.id===id);
   let saved={};
   try{saved=JSON.parse(localStorage.getItem(key))||{};}catch{}
+  if(!Object.hasOwn(saved,'track')){
+    try{
+      const old=JSON.parse(localStorage.getItem('pulse-math:soundtrack:1'))||{};
+      saved={track:old.track===''?'':Chart[0].id,volume:old.volume};
+    }catch{}
+  }
   let selected=saved.track===''?null:byId(saved.track)||tracks[0];
   let level=Number.isFinite(saved.volume)?Math.min(100,Math.max(0,saved.volume)):40;
+  let chartOpen=!selected||!!selected.video;
   let loaded=null,context=null,analyser=null,detect=null,db=null,output=null,problem='',version=0;
-  const playing=()=>!!loaded&&!player.paused&&!problem;
-  const current=()=>playing()?loaded:selected||loaded||tracks[0];
+  const playing=()=>Stream.current()?Stream.playing():!!loaded&&!loaded.video&&!player.paused&&!problem;
+  const error=()=>Stream.error()||problem;
+  const current=()=>Stream.current()||(playing()?loaded:selected||loaded||tracks[0]);
   const change=()=>{for(const fn of listeners)fn(current(),playing());};
+  Stream.observe(change);
   function onChange(fn){listeners.add(fn);fn(current(),playing());return ()=>listeners.delete(fn);}
   function save(){
     try{localStorage.setItem(key,JSON.stringify({track:selected?.id||'',volume:level}));}catch{}
   }
   function loudness(n=level){
+    if(Stream.current())Stream.setLevel(n);
     if(output)output.gain.value=n/100;
     else player.volume=n/100;
   }
@@ -3922,6 +4169,7 @@ const Playlist=(()=>{
     detect=PulseSignal.create(context.sampleRate,analyser.fftSize);
   }
   function signal(t){
+    if(Stream.current())return Stream.signal();
     if(!playing()||!detect||context?.state!=='running')return null;
     analyser.getFloatFrequencyData(db);
     const result=detect(db,t);
@@ -3930,12 +4178,20 @@ const Playlist=(()=>{
   }
   function stop(){
     version++;
+    if(Stream.current())Stream.stop();
     if(loaded&&!player.paused)player.pause();
     problem='';
     change();
   }
   function play(track,fromStart=false){
     if(!track)return stop();
+    if(track.video){
+      if(Stream.current()===track&&!fromStart){Stream.toggle();return;}
+      stop();loaded=track;
+      Stream.play(track,view==='lobby'?Number($('room-music-volume').value):level);
+      return;
+    }
+    if(Stream.current())Stream.stop();
     const seq=++version;
     problem='';
     try{
@@ -3958,24 +4214,27 @@ const Playlist=(()=>{
     change();
   }
   for(const event of ['play','pause','playing'])player.addEventListener(event,change);
-  player.addEventListener('error',()=>{if(loaded&&player.error){problem='Unable to play song';change();}});
+  player.addEventListener('error',()=>{if(loaded&&!loaded.video&&player.error){problem='Unable to play song';change();}});
   function select(track){
     selected=track;
     save();
+    if(Stream.current()&&Stream.current()!==track&&!playing())Stream.stop();
     if(playing()&&loaded!==track)play(track,true);
     else{problem='';change();}
   }
   function cycle(n){
-    const i=tracks.indexOf(current());
-    select(tracks[(i+n+tracks.length)%tracks.length]);
+    const list=chartOpen?Chart:localTracks;
+    const i=list.indexOf(current());
+    select(list[i===-1?0:(i+n+list.length)%list.length]);
   }
   function toggle(){
+    if(Stream.current())return Stream.toggle();
     if(playing())return stop();
     if(!selected)select(current());
     play(selected);
   }
   async function bytes(track,signal){
-    if(!tracks.includes(track))throw Error('Song unavailable. Refresh to get the latest soundtrack.');
+    if(!localTracks.includes(track))throw Error('Song unavailable. Refresh to get the latest soundtrack.');
     const res=await fetch(track.src,{signal});
     if(!res.ok)throw Error('Could not load the song. Try again or choose another.');
     return res.arrayBuffer();
@@ -4013,16 +4272,34 @@ const Playlist=(()=>{
     };
     toggleOff.onclick=()=>pick(null);
     heading.append(title,toggleOff);
+    const library=element('div','mix-shelves');
+    const ranked=element('button','','osu! Top 10'),included=element('button','','Built-in');
+    ranked.type=included.type='button';
+    for(const b of [ranked,included]){
+      b.onclick=()=>{chartOpen=b===ranked;list.scrollTop=0;stop();change();};
+      library.append(b);
+    }
+    const source=element('a','mix-source','Ranking');
+    source.href='https://osu.brawltime.com/beatmaps';source.target='_blank';source.rel='noopener';
+    const info=element('div','mix-credit');
+    info.append('YouTube releases · Dec 2026 · ',source);
+    library.append(info);
     list.setAttribute('role','group');
     list.setAttribute('aria-label',room?'Song for everyone':'Solo song');
     const rows=tracks.map(track=>{
       const row=element('div','mix-row'),pickBtn=element('button','mix-pick'),preview=element('button','mix-preview');
       const cover=element('span','mix-cover'),copy=element('span','mix-copy');
-      cover.style.backgroundImage='url("'+track.art+'")';
-      cover.style.backgroundPosition=track.side+' center';
-      copy.append(element('b','',track.title),element('small','',track.genre));
-      const duration=Math.floor(track.duration/60)+':'+String(track.duration%60).padStart(2,'0');
-      pickBtn.title=track.title+' · '+track.artist+' · '+duration;
+      if(track.video){
+        cover.classList.add('mix-rank');cover.textContent=String(track.rank).padStart(2,'0');
+        cover.setAttribute('aria-hidden','true');
+      }else{
+        cover.style.backgroundImage='url("'+track.art+'")';
+        cover.style.backgroundPosition=track.side+' center';
+      }
+      copy.append(element('b','',track.title),element('small','',track.artist));
+      if(track.edition)copy.append(element('small','mix-edition',track.edition));
+      pickBtn.title=[track.title,track.artist,track.edition].filter(Boolean).join(' · ');
+      pickBtn.setAttribute('aria-label',pickBtn.title);
       pickBtn.type=preview.type='button';
       pickBtn.append(cover,copy,element('span','mix-radio'));
       pickBtn.onclick=()=>pick(track);
@@ -4042,26 +4319,30 @@ const Playlist=(()=>{
       controls.append('Music volume',slider,readout);
     }
     container.classList.add('mix-bank');
-    container.append(heading,list,notice);
+    container.append(heading,library,list,notice);
     if(!room)container.append(controls);
     return onChange(()=>{
+      ranked.setAttribute('aria-pressed',String(chartOpen));
+      included.setAttribute('aria-pressed',String(!chartOpen));
+      info.hidden=!chartOpen;
       toggleOff.setAttribute('aria-pressed',String(!selected));
       for(const {row,track,pickBtn,preview} of rows){
-        const active=playing()&&loaded===track;
+        row.hidden=!!track.video!==chartOpen;
+        const active=playing()&&current()===track;
         row.classList.toggle('is-picked',selected===track);
         pickBtn.setAttribute('aria-pressed',String(selected===track));
         preview.setAttribute('aria-label',(active?'Stop preview of ':'Preview ')+track.title);
         preview.setAttribute('aria-pressed',String(active));
         icon(preview,active?'pause':'play');
       }
-      notice.textContent=problem;notice.hidden=!problem;
+      notice.textContent=Stream.current()?'':problem;notice.hidden=!notice.textContent;
       if(!room){slider.value=String(level);readout.textContent=level+'%';}
     });
   }
   mount($('solo-playlist'));
   mount($('visual-music'));
   return {current,playing,onChange,toggle,cycle,stop,signal,mount,byId,bytes,
-    selected:()=>selected,begin:()=>play(selected,true),error:()=>problem,previewVolume:loudness};
+    selected:()=>selected,begin:()=>play(selected,true),error,previewVolume:loudness};
 })();
 
 // A twisted loop of light. Geometry and sparks depend only on playback time
@@ -4967,26 +5248,29 @@ const RacePlay=(()=>{
 const RaceRoom=(()=>{
   let host=true,code='',net=null,state=null,countTimer=null,played='',tab='home',returnTab='home';
   // The host sends only a track ID using the room's reliable selection channel.
-// Every player fetches from the same allowlist and starts at the room clock,
-// including guests who finish decoding after the countdown.
+// Every listener resolves that ID against their own catalogue. Embedded
+// releases open on the listener's device only when the countdown ends.
 const RoomSongs=(()=>{
   const listen=$('room-listen'),volume=$('room-music-volume'),status=$('room-song-status');
   const picker=$('room-playlist'),peers=new Map(),mime='audio/x-pulse-track';
   let song=null,request=null,working=false,issue='',scheduled='',finished='',lastVolume=40;
   const active=()=>state?.phase==='playing';
-  function unlock(){if(listen.checked)RoomPlayer.unlock();}
+  const stream=()=>listen.checked&&song?.status==='ready'&&song.track?.video?song.track:null;
+  const blocked=()=>!stream()&&RoomPlayer.blocked();
+  function unlock(){if(listen.checked&&!stream())RoomPlayer.unlock();}
   function loudness(){
     const n=Number(volume.value);
     if(n>0)lastVolume=n;
     RoomPlayer.volume(n/100);
     if(view==='lobby')Playlist.previewVolume(n);
+    else if(view==='round'&&stream())Stream.setLevel(n);
     $('room-music-level').textContent=n+'%';
-    $('room-mute').textContent=RoomPlayer.blocked()?'Enable music':n?'Mute music':'Unmute music';
+    $('room-mute').textContent=blocked()?'Enable music':n?'Mute music':'Unmute music';
   }
   volume.oninput=()=>{unlock();loudness();};
   $('room-mute').onclick=()=>{
-    const blocked=RoomPlayer.blocked();unlock();
-    if(!blocked)volume.value=String(Number(volume.value)?0:lastVolume);
+    const needsUnlock=blocked();unlock();
+    if(!needsUnlock)volume.value=String(Number(volume.value)?0:lastVolume);
     loudness();answer.focus({preventScroll:true});
   };
   function summary(){
@@ -5002,7 +5286,7 @@ const RoomSongs=(()=>{
         if(x&&Object.hasOwn(counts,x))counts[x]++;
         else loading++;
       }
-      const parts=[song.title,counts.ready+' of '+(guests.length+1)+' ready'];
+      const parts=[song.title,counts.ready+' of '+(guests.length+1)+(song.track?.video?' opted into YouTube':' ready')];
       if(counts.skip)parts.push(counts.skip+' opted out');
       if(counts.error)parts.push(counts.error+' unavailable');
       if(loading)parts.push(loading+' loading');
@@ -5011,7 +5295,8 @@ const RoomSongs=(()=>{
     if(!listen.checked)return 'Room music is muted on this device.';
     if(song.status==='error')return 'Song unavailable. Retry or continue without music.';
     if(song.status!=='ready')return 'Preparing song…';
-    return RoomPlayer.blocked()?'Enable playback before the start.':'Ready · Music starts with the race.';
+    if(stream())return 'YouTube · Press Play in the video if playback doesn’t start with the race.';
+    return blocked()?'Enable playback before the start.':'Ready · Music starts with the race.';
   }
   function paint(){
     $('room-song-controls').hidden=!net||active();
@@ -5020,14 +5305,16 @@ const RoomSongs=(()=>{
     $('room-song-name').hidden=host||!song;
     $('room-listener').hidden=!song;
     $('room-song-retry').hidden=host||song?.status!=='error'||!listen.checked;
-    $('room-unlock').hidden=!song||!listen.checked||!RoomPlayer.blocked();
+    $('room-unlock').hidden=!song||!listen.checked||!blocked();
     volume.disabled=!listen.checked;
     const text=summary();
+    status.hidden=false;
     if(status.textContent!==text)status.textContent=text;
     status.dataset.error=String(!!issue||song?.status==='error');
   }
   function reset(){
     request?.abort();request=null;
+    if(scheduled&&stream())Stream.stop();
     song=null;issue='';working=false;scheduled='';peers.clear();
     RoomPlayer.clear();
   }
@@ -5042,24 +5329,37 @@ const RoomSongs=(()=>{
   }
   function finish(){
     if(active())finished=state.round;
+    if(scheduled&&stream())Stream.stop();
     scheduled='';RoomPlayer.stop();
   }
   function wanted(){
     return active()&&finished!==state.round&&listen.checked&&song&&song.status!=='error'&&song.status!=='skip'
       &&state.players.some(p=>p.id===state.me&&!p.done);
   }
+  function startStream(){
+    const {startsAt}=state,now=net.now;
+    scheduled=state.round;
+    Pulse.room(stream(),()=>Math.max(0,(now()-startsAt)/1000));
+  }
   function sync(){
-    if(active()&&Playlist.playing())Playlist.stop();
+    if(active()&&view==='lobby'&&Playlist.playing())Playlist.stop();
     if(!wanted()){
       if(scheduled)finish();
     }else if(song.status==='ready'&&scheduled!==state.round){
-      RoomPlayer.start(state.startsAt,net.now);scheduled=state.round;
+      if(stream()){
+        // begin() handles normal starts. A delayed song ID can arrive after it.
+        if(view==='round')startStream();
+      }else{
+        RoomPlayer.start(state.startsAt,net.now);scheduled=state.round;
+      }
     }
     if(!active())paint();else $('room-song-controls').hidden=true;
   }
   function begin(){
     sync();
-    if(wanted())Pulse.room();
+    if(!wanted())return;
+    if(stream())startStream();
+    else Pulse.room();
   }
   function choose(track){
     if(!host||!net||active())return false;
@@ -5073,6 +5373,7 @@ const RoomSongs=(()=>{
     return true;
   }
   async function load(track,job){
+    if(track.video)return;
     const timeout=setTimeout(()=>job.abort(),18000);
     try{
       const bytes=await Playlist.bytes(track,job.signal);
@@ -5086,7 +5387,7 @@ const RoomSongs=(()=>{
       if(request!==job)return;
       const id=(RaceNet.code()+RaceNet.code()).slice(0,12);
       const bytes=new TextEncoder().encode(track.id).buffer;
-      song={id,title:track.title,status:'ready'};
+      song={id,title:track.title,track,status:'ready'};
       if(!net.setSong({id,title:track.title,mime,bytes}))throw Error('Unable to share this song.');
     }catch(e){
       if(request!==job)return;
@@ -5122,6 +5423,7 @@ const RoomSongs=(()=>{
     try{
       const track=e.mime===mime&&e.bytes.byteLength<=80&&Playlist.byId(new TextDecoder().decode(e.bytes));
       if(!track)throw Error('Unknown song');
+      song.track=track;
       song.title=track.title;
       await load(track,job);
       if(request!==job)return;
@@ -5150,7 +5452,7 @@ const RoomSongs=(()=>{
     if(e.type==='error')song.status='error';
     paint();
   }
-  return {open,close,begin,receive,sync,finish,unlock,busy:()=>working};
+  return {open,close,begin,receive,sync,finish,unlock,stream,busy:()=>working};
 })();
 
   // Only the arithmetic recipe is shared. The solo model and its preferences
@@ -5765,8 +6067,9 @@ $('results-menu').onclick=()=>{show('setup');selectTab('home');};
 $('open-log').onclick=()=>{SoundUI.stop();openHistory();};
 $('open-sound').onclick=()=>selectTab('sounds');
 $('open-fx').onclick=()=>selectTab('visuals');
-$('help-open').onclick=()=>$('how').showModal();
-$('queue-open').onclick=$('queue-list').onclick=()=>$('queue').showModal();
+$('help-open').onclick=()=>{Playlist.stop();$('how').showModal();};
+$('queue-open').onclick=$('queue-list').onclick=()=>{if(Stream.current())Playlist.stop();$('queue').showModal();};
+$('queue').addEventListener('close',()=>{if(Stream.current())Playlist.stop();});
 for(const id of ['how','queue']){
   const popup=$(id);
   popup.addEventListener('click',e=>{
